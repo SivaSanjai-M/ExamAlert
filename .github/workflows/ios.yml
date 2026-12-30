@@ -1,0 +1,28 @@
+name: iOS Build & Test
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.app/Contents/Developer 2>/dev/null || xcodebuild -version
+
+      - name: Run Unit Tests on iOS Simulator
+        run: |
+          DEST=$(xcrun simctl list devices available | grep -m 1 "iPhone" | sed -E 's/.*\(([A-F0-9-]+)\).*/id=\1/')
+          echo "Using destination: $DEST"
+          xcodebuild test \
+            -project ExamAlert.xcodeproj \
+            -scheme ExamAlert \
+            -destination "platform=iOS Simulator,$DEST" \
+            CODE_SIGNING_ALLOWED=NO

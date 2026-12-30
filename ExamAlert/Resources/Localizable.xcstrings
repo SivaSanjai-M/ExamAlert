@@ -1,0 +1,26 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "ExamAlert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ExamAlert"
+          }
+        }
+      }
+    },
+    "Opportunities that match your future." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opportunities that match your future."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
